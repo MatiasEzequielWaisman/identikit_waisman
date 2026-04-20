@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Música - Matias Waisman</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<!-- =============================================
+     HEADER
+     ============================================= -->
+<header>
+  <h1 id="titulo">🎵 Mi música favorita</h1>
+
+  
+  <nav>
+    <ul class="menu-nav">
+      <li><a href="index.html">Inicio</a></li>
+      <li><a href="about.html">Sobre mí</a></li>
+      <li><a href="records.html">Récords</a></li>
+      <li><a href="trivia.html">Trivia</a></li>
+    </ul>
+  </nav>
+</header>
+
+<!-- =============================================
+     MAIN:
+     ============================================= -->
+<body>
+  <main class="seccion-multimedia">
+
+    <!-- =========================================
+         Lista de géneros musicales
+         ========================================= -->
+    <h2 class="subtitulo-multimedia">Géneros que escucho</h2>
+
+    
+    <section class="seccion-about" style="margin-bottom: 28px;">
+      <ol style="padding-left: 22px; line-height: 2; color: var(--marron-oscuro);">
+        <li>TRAP</li>
+        <li>REGGAETON</li>
+        <li>POP</li>
+        <li>ELECTRONICA</li>
+        <li>ROCK</li>
+        <li>OPENINGS</li>
+      </ol>
+    </section>
+
+    
+    <div class="bloque-dato">
+      <p>
+        💡 <strong>Dato:</strong> Muchos speedcubers escuchan música mientras practican.
+        Los géneros rítmicos ayudan a mantener el tempo de los movimientos y la concentración
+        durante las resoluciones.
+      </p>
+    </div>
+
+    <!-- =========================================
+         PLAYLIST FAVORITA
+         ========================================= -->
+    <h2 class="subtitulo-multimedia">Mis canciones favoritas</h2>
+
+    <!-- Grid canciones -->
+    <div class="grilla-canciones">
+
+      <!-- Tarjeta 1 -->
+      <div class="tarjeta-cancion">
+        <div class="numero-posicion">01</div>
+        <p class="nombre-cancion">Vamo a Darle</p>
+        <p class="nombre-artista">YSY A</p>
+        <p class="duracion-cancion">⏱ 4:18</p>
+      
+        <button class="btn-play" onclick="audio1.paused ? audio1.play() : audio1.pause()">
+           ▶ / ⏸
+        </button>
+
+        <audio id="audio1">
+          <source src="canciones/YSY A - Vamo A Darle.mp3" type="audio/mpeg">
+        </audio>
+      </div>
+
+      <!-- Tarjeta 2 -->
+      <div class="tarjeta-cancion">
+        <div class="numero-posicion">02</div>
+        <p class="nombre-cancion">Capaz</p>
+        <p class="nombre-artista">Alleh & Yorghaki</p>
+        <p class="duracion-cancion">⏱ 3:00</p>
+
+        <button class="btn-play" onclick="audio2.paused ? audio2.play() : audio2.pause()">
+           ▶ / ⏸
+        </button>
+
+        <audio id="audio2">
+          <source src="canciones/Alleh & Yorghaki - capaz (merengueton) (visualizer).mp3" type="audio/mpeg">
+        </audio>        
+      </div>
+
+      <!-- Tarjeta 3 -->
+      <div class="tarjeta-cancion">
+        <div class="numero-posicion">03</div>
+        <p class="nombre-cancion">Pasarella</p>
+        <p class="nombre-artista">Emilia y Six Sex</p>
+        <p class="duracion-cancion">⏱ 2:52</p>
+
+      <button class="btn-play" onclick="audio3.paused ? audio3.play() : audio3.pause()">
+           ▶ / ⏸
+        </button>
+
+        <audio id="audio3">
+          <source src="canciones/Emilia, Six Sex - pasarella  (Official Video).mp3" type="audio/mpeg">
+        </audio>    
+      </div>
+
+      <!-- Tarjeta 4 -->
+      <div class="tarjeta-cancion">
+        <div class="numero-posicion">04</div>
+        <p class="nombre-cancion">Gimme Gimme</p>
+        <p class="nombre-artista">Syzz</p>
+        <p class="duracion-cancion">⏱ 2:32</p>
+
+        <button class="btn-play" onclick="audio4.paused ? audio4.play() : audio4.pause()">
+           ▶ / ⏸
+        </button>
+
+        <audio id="audio4">
+          <source src="canciones/Syzz - Gimme Gimme Gimme.mp3" type="audio/mpeg">
+        </audio>    
+      </div>
+
+      <!-- Tarjeta 5 -->
+      <div class="tarjeta-cancion">
+        <div class="numero-posicion">05</div>
+        <p class="nombre-cancion">Welcome to the jungle</p>
+        <p class="nombre-artista">Guns and Roses</p>
+        <p class="duracion-cancion">⏱ 4:39</p>
+        
+        <button class="btn-play" onclick="audio5.paused ? audio5.play() : audio5.pause()">
+           ▶ / ⏸
+        </button>
+
+        <audio id="audio5">
+          <source src="canciones/Guns N' Roses - Welcome To The Jungle.mp3" type="audio/mpeg">
+        </audio>  
+      </div>
+
+      <!-- Tarjeta 6 -->
+      <div class="tarjeta-cancion">
+        <div class="numero-posicion">06</div>
+        <p class="nombre-cancion">Gurenge</p>
+        <p class="nombre-artista">Kimetsu no Yaiba</p>
+        <p class="duracion-cancion">⏱ 1:29</p>
+
+        <button class="btn-play" onclick="audio6.paused ? audio6.play() : audio6.pause()">
+           ▶ / ⏸
+        </button>
+
+        <audio id="audio6">
+          <source src="canciones/Demon Slayer  OP  Gurenge by LiSA HD.mp3" type="audio/mpeg">
+        </audio>  
+      </div>
+
+    </div>
+   
+    <!-- =========================================
+         Video Youtube
+         ========================================= -->
+    <h2 class="subtitulo-multimedia">Video favorito</h2>
+
+    <!-- Bloque del video -->
+    <div class="bloque-video">
+      <h3>🎬 TUMBANDO EL CLUB</h3>
+
+      <div class="video-responsivo">
+        
+        <iframe
+          src="https://www.youtube.com/embed/5bdIRS9-Dh8?si=rOs3jMkL7EhpwVvj"
+          title="Video musical favorito"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          allowfullscreen>
+        </iframe>
+      </div>
+    </div>
+
+    <!-- =========================================
+         SECCIÓN 4
+         ========================================= -->
+    <h2 class="subtitulo-multimedia">Artistas que más escucho</h2>
+
+    <!-- Tabla de artistas con género y país -->
+    <div class="contenedor-tabla" style="margin-bottom: 30px;">
+      <table>
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Artista</th>
+            <th>Género</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="rank">1</td>
+            <td class="nombre-categoria">DUKI</td>
+            <td>Trap</td>
+            
+          </tr>
+          <tr>
+            <td class="rank">2</td>
+            <td class="nombre-categoria">YSY A</td>
+            <td>Trap</td>
+           
+          </tr>
+          <tr>
+            <td class="rank">3</td>
+            <td class="nombre-categoria">FEID</td>
+            <td>Pop - Regueton</td>
+          
+          </tr>
+          <tr>
+            <td class="rank">4</td>
+            <td class="nombre-categoria">PACO AMOROSO Y CA7RIEL</td>
+            <td>Trap - Jazz</td>
+            
+          </tr>
+          <tr>
+            <td class="rank">5</td>
+            <td class="nombre-categoria">DADDY YANKEE</td>
+            <td>Regueton</td>
+          
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+
+    <a class="enlace-volver" href="index.html">← Volver al inicio</a>
+
+  </main>
+</body>
+
+<!-- =============================================
+     FOOTER
+     ============================================= -->
+<footer>
+  <h2>Contacto</h2>
+
+  <!-- Íconos con links externos e internos -->
+  <div class="footer-iconos">
+
+    <!-- Enlace a la página About -->
+    <a href="about.html" title="Sobre mí">
+      <img src="img/Copia de logo.png" alt="Logo web">
+    </a>
+
+    <!-- Sitio web personal -->
+    <a href="https://www.waismanweb.com.ar" target="_blank" title="Sitio web personal">
+      <img src="img/Copia de letra-w.png" alt="Logo W - waismanweb">
+    </a>
+
+    <!-- Perfil en la World Cube Association -->
+    <a href="https://www.worldcubeassociation.org/persons/2017WAIS01" target="_blank" title="Perfil WCA">
+      <img src="img/Copia de Rubik logo.png" alt="Logo WCA - Rubik">
+    </a>
+
+  </div>
+</footer>
+
+</html>

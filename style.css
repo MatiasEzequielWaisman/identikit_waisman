@@ -1,0 +1,690 @@
+/* =============================================
+   VARIABLES GLOBALES - paleta y tipografía
+   ============================================= */
+:root {
+  --naranja-claro: #FFDAC6;   /* fondo general */
+  --naranja-medio: #FFAC80;   /* header, footer, tarjetas */
+  --marron-fuerte: #802D00;   /* color principal de texto/acento */
+  --marron-oscuro: #3a1400;   /* texto oscuro */
+  --blanco: #ffffff;
+}
+
+/* =============================================
+   RESET BASE
+   ============================================= */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background-color: var(--naranja-claro);
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  color: var(--marron-oscuro);
+}
+
+/* =============================================
+   HEADER
+   ============================================= */
+header {
+  background-color: var(--naranja-medio);
+  padding: 28px 20px 20px;
+  text-align: center;
+  box-shadow: 0 2px 8px rgba(128, 45, 0, 0.15);
+}
+
+/* Nombre/título principal */
+#titulo {
+  font-size: 2.2rem;
+  color: var(--marron-fuerte);
+  margin-bottom: 16px;
+  letter-spacing: -0.5px;
+}
+
+/* =============================================
+   MENÚ DE NAVEGACIÓN
+   ============================================= */
+nav {
+  display: flex;
+  justify-content: center;
+}
+
+
+.menu-nav {
+  display: flex;
+  gap: 14px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+/* Cada enlace */
+.menu-nav a {
+  text-decoration: none;
+  color: var(--marron-fuerte);
+  font-weight: 600;
+  font-size: 0.95rem;
+  padding: 7px 18px;
+  border: 2px solid var(--marron-fuerte);
+  border-radius: 25px;      
+  transition: all 0.25s;
+}
+
+.menu-nav a:hover {
+  background-color: var(--marron-fuerte);
+  color: var(--blanco);
+}
+
+/* =============================================
+   MAIN 
+   ============================================= */
+main {
+  max-width: 820px;
+  margin: 36px auto;
+  padding: 0 20px;
+  text-align: center;
+}
+
+/* =============================================
+   BIENVENIDA
+   ============================================= */
+
+/* Subtítulo */
+.titulo-bienvenida {
+  font-size: 1.5rem;
+  color: var(--marron-fuerte);
+  margin-bottom: 20px;
+}
+
+/* Foto */
+.foto-perfil {
+  width: 280px;
+  border-radius: 14px;
+  border: 4px solid var(--naranja-medio);
+  box-shadow: 0 4px 16px rgba(128, 45, 0, 0.2);
+  display: block;
+  margin: 0 auto 20px;
+}
+
+/* Frase */
+.cita {
+  font-size: 1.15rem;
+  font-style: italic;
+  color: var(--marron-fuerte);
+  background-color: var(--naranja-medio);
+  border-left: 5px solid var(--marron-fuerte);
+  border-radius: 0 10px 10px 0;
+  padding: 14px 20px;
+  margin: 0 auto 20px;
+  max-width: 580px;
+  text-align: left;
+}
+
+/* Separador */
+.separador {
+  width: 55%;
+  display: block;
+  margin: 0 auto;
+}
+
+/* =============================================
+   ABOUT
+   ============================================= */
+
+/* Cada bloque de información */
+.seccion-about {
+  background-color: var(--naranja-medio);
+  border-radius: 12px;
+  padding: 22px 28px;
+  margin-bottom: 20px;
+  text-align: left;
+  box-shadow: 0 2px 8px rgba(128, 45, 0, 0.1);
+}
+
+.seccion-about h2 {
+  color: var(--marron-fuerte);
+  font-size: 1.2rem;
+  margin-bottom: 10px;
+  border-bottom: 2px solid var(--marron-fuerte);
+  padding-bottom: 6px;
+}
+
+.seccion-about p {
+  line-height: 1.75;
+  color: var(--marron-oscuro);
+}
+
+/* Enlace de volver al inicio */
+.enlace-volver {
+  display: inline-block;
+  margin-top: 20px;
+  color: var(--marron-fuerte);
+  font-weight: bold;
+  text-decoration: none;
+  border-bottom: 2px solid transparent;
+  transition: border-color 0.2s;
+}
+
+.enlace-volver:hover {
+  border-bottom-color: var(--marron-fuerte);
+}
+
+/* =============================================
+   RECORDS
+   ============================================= */
+.tarjeta-perfil {
+  background-color: var(--naranja-medio);
+  border-radius: 12px;
+  padding: 20px;
+  margin: 0 auto 28px;
+  max-width: 720px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  box-shadow: 0 2px 10px rgba(128, 45, 0, 0.12);
+}
+
+/* Cada ítem del perfil WCA */
+.dato-perfil {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background-color: var(--naranja-claro);
+  border-radius: 8px;
+  padding: 10px 20px;
+  min-width: 130px;
+}
+
+/* Etiqueta pequeña en mayúscula */
+.dato-perfil .etiqueta {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--marron-fuerte);
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+/* Valor del dato */
+.dato-perfil .valor {
+  font-size: 1.05rem;
+  color: var(--marron-oscuro);
+  font-weight: 600;
+}
+
+/* =============================================
+   RECORDS: tabla de récords personales
+   ============================================= */
+.titulo-seccion {
+  text-align: center;
+  font-size: 1.3rem;
+  margin-bottom: 16px;
+  color: var(--marron-fuerte);
+}
+
+/* Wrapper con scroll horizontal en pantallas pequeñas */
+.contenedor-tabla {
+  max-width: 760px;
+  margin: 0 auto;
+  overflow-x: auto;
+  border-radius: 12px;
+  box-shadow: 0 2px 12px rgba(128, 45, 0, 0.12);
+}
+
+/* Tabla base */
+.contenedor-tabla table {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: var(--blanco);
+  font-size: 0.88rem;
+}
+
+/* Celdas */
+.contenedor-tabla th,
+.contenedor-tabla td {
+  padding: 10px 12px;
+  border: 1px solid #f5c5a5;
+  text-align: center;
+}
+
+/* Encabezado oscuro */
+.contenedor-tabla thead th {
+  background-color: var(--marron-fuerte);
+  color: var(--blanco);
+  font-weight: 600;
+  font-size: 0.8rem;
+}
+
+/* Filas pares con fondo suave */
+.contenedor-tabla tbody tr:nth-child(even) {
+  background-color: #fff3ec;
+}
+
+/* Hover en filas */
+.contenedor-tabla tbody tr:hover {
+  background-color: var(--naranja-medio);
+  transition: background-color 0.2s;
+}
+
+/* Nombre de categoría */
+.nombre-categoria {
+  text-align: left;
+  font-weight: 600;
+  color: var(--marron-fuerte);
+  white-space: nowrap;
+}
+
+/* Resultado numérico */
+.resultado {
+  font-weight: 700;
+  color: var(--marron-oscuro);
+  font-family: 'Courier New', monospace;
+}
+
+/* Celda sin datos */
+.sin-datos {
+  color: #ccc;
+}
+
+/* Número de ranking (más discreto) */
+.rank {
+  color: #bbb;
+  font-size: 0.78rem;
+}
+
+/* Fila con la mejor marca - destaque especial */
+.fila-destacada {
+  background-color: #ffe4d4 !important;
+}
+
+.fila-destacada .resultado {
+  color: var(--marron-fuerte);
+  font-size: 0.95rem;
+}
+
+.fila-destacada .rank {
+  color: var(--marron-fuerte);
+  font-weight: 600;
+}
+
+/* =============================================
+   FOOTER
+   ============================================= */
+footer {
+  background-color: var(--naranja-medio);
+  text-align: center;
+  padding: 24px 20px;
+  margin-top: 50px;
+  box-shadow: 0 -2px 8px rgba(128, 45, 0, 0.1);
+}
+
+footer h2 {
+  color: var(--marron-fuerte);
+  font-size: 1rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: 14px;
+}
+
+/* Fila de íconos de redes */
+.footer-iconos {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  align-items: center;
+}
+
+.footer-iconos a img {
+  width: 42px;
+  transition: transform 0.2s;
+  filter: drop-shadow(0 1px 3px rgba(128,45,0,0.2));
+}
+
+.footer-iconos a img:hover {
+  transform: scale(1.2);   /* zoom suave al pasar el mouse */
+}
+
+/* =============================================
+   TRIVIA: juego de preguntas y respuestas
+   ============================================= */
+
+/* Contenedor principal del juego */
+.trivia-contenedor {
+  max-width: 680px;
+  margin: 0 auto;
+}
+
+/* Barra de progreso (pregunta X de Y) */
+.progreso-barra {
+  background-color: var(--naranja-medio);
+  border-radius: 20px;
+  height: 10px;
+  margin-bottom: 10px;
+  overflow: hidden;
+}
+
+/* Relleno interno que avanza con el progreso */
+.progreso-relleno {
+  height: 100%;
+  background-color: var(--marron-fuerte);
+  border-radius: 20px;
+  transition: width 0.4s ease;  /* animación suave al avanzar */
+}
+
+/* Texto indicador de pregunta actual */
+.progreso-texto {
+  font-size: 0.85rem;
+  color: var(--marron-fuerte);
+  margin-bottom: 22px;
+  font-weight: 600;
+}
+
+/* Tarjeta de cada pregunta */
+.tarjeta-pregunta {
+  background-color: var(--naranja-medio);
+  border-radius: 14px;
+  padding: 28px 30px;
+  box-shadow: 0 3px 12px rgba(128, 45, 0, 0.12);
+  text-align: left;
+}
+
+/* Texto de la pregunta */
+.texto-pregunta {
+  font-size: 1.15rem;
+  color: var(--marron-oscuro);
+  font-weight: 600;
+  margin-bottom: 20px;
+  line-height: 1.5;
+}
+
+/* Lista de opciones de respuesta sin bullets */
+.lista-opciones {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* Cada opción como botón */
+.opcion-btn {
+  width: 100%;
+  padding: 12px 18px;
+  background-color: var(--naranja-claro);
+  border: 2px solid var(--naranja-medio);
+  border-radius: 10px;
+  font-size: 1rem;
+  color: var(--marron-oscuro);
+  cursor: pointer;
+  text-align: left;
+  font-family: inherit;
+  transition: all 0.2s;
+}
+
+.opcion-btn:hover:not(:disabled) {
+  border-color: var(--marron-fuerte);
+  background-color: var(--naranja-medio);
+}
+
+/* Estado: respuesta correcta */
+.opcion-btn.correcta {
+  background-color: #d4edda;
+  border-color: #28a745;
+  color: #155724;
+  font-weight: 700;
+}
+
+/* Estado: respuesta incorrecta */
+.opcion-btn.incorrecta {
+  background-color: #f8d7da;
+  border-color: #dc3545;
+  color: #721c24;
+}
+
+/* Feedback debajo de las opciones */
+.feedback {
+  margin-top: 16px;
+  padding: 12px 16px;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  min-height: 20px;
+}
+
+.feedback.correcto {
+  background-color: #d4edda;
+  color: #155724;
+}
+
+.feedback.incorrecto {
+  background-color: #f8d7da;
+  color: #721c24;
+}
+
+/* Botón de siguiente pregunta */
+.btn-siguiente {
+  margin-top: 20px;
+  padding: 11px 28px;
+  background-color: var(--marron-fuerte);
+  color: var(--blanco);
+  border: none;
+  border-radius: 25px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: inherit;
+  transition: background-color 0.2s;
+  display: none;    /* se muestra con JS al responder */
+}
+
+.btn-siguiente:hover {
+  background-color: var(--marron-oscuro);
+}
+
+/* Pantalla de resultados finales */
+.pantalla-resultado {
+  background-color: var(--naranja-medio);
+  border-radius: 14px;
+  padding: 40px 30px;
+  text-align: center;
+  box-shadow: 0 3px 12px rgba(128, 45, 0, 0.12);
+}
+
+.pantalla-resultado h2 {
+  font-size: 1.6rem;
+  color: var(--marron-fuerte);
+  margin-bottom: 12px;
+}
+
+/* Puntaje grande en la pantalla final */
+.puntaje-grande {
+  font-size: 3.5rem;
+  font-weight: 700;
+  color: var(--marron-fuerte);
+  margin: 16px 0;
+}
+
+.pantalla-resultado p {
+  font-size: 1rem;
+  color: var(--marron-oscuro);
+  margin-bottom: 24px;
+}
+
+/* Botón de reiniciar trivia */
+.btn-reiniciar {
+  padding: 11px 28px;
+  background-color: var(--marron-fuerte);
+  color: var(--blanco);
+  border: none;
+  border-radius: 25px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: inherit;
+  transition: background-color 0.2s;
+}
+
+.btn-reiniciar:hover {
+  background-color: var(--marron-oscuro);
+}
+
+/* =============================================
+   MULTIMEDIA
+   ============================================= */
+
+/* Sección principal de contenido multimedia */
+.seccion-multimedia {
+  text-align: left;
+}
+
+/* Título de sección */
+.subtitulo-multimedia {
+  font-size: 1.25rem;
+  color: var(--marron-fuerte);
+  margin-bottom: 18px;
+  padding-bottom: 6px;
+  border-bottom: 2px solid var(--naranja-medio);
+  text-align: center;
+}
+
+/* Grilla de tarjetas de canciones/artistas */
+/* position: static es el valor por defecto — el enunciado pide maquetado estático */
+.grilla-canciones {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 16px;
+  margin-bottom: 36px;
+}
+
+/* Tarjeta individual de canción */
+.tarjeta-cancion {
+  position: static;           /* posicionamiento estático (requerido por el TP) */
+  background-color: var(--naranja-medio);
+  border-radius: 12px;
+  padding: 16px;
+  box-shadow: 0 2px 8px rgba(128, 45, 0, 0.1);
+  transition: transform 0.2s;
+}
+
+.tarjeta-cancion:hover {
+  transform: translateY(-3px);   /* efecto de elevación al pasar el mouse */
+}
+
+/* INICIO BOTON REPRODUCTOR */
+.btn-play {
+  background-color: #8B4513;
+  color: white;
+  border: none;
+  border-radius: 20%; /* mantenemos tu estilo (no totalmente redondo) */
+  
+  width: 50px;       /* más usable */
+  height: 50px;
+
+  font-size: 16px;
+  cursor: pointer;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  transition: transform 0.2s, background-color 0.2s;
+}
+
+.btn-play:hover {
+  transform: scale(1.1);
+  background-color: #6f3610; /* tono más oscuro al hover */
+}
+
+.audio {
+  display: none; /* sigue oculto */
+}
+
+/* FIN BOTON */
+
+/* Número de posición (ranking) */
+.numero-posicion {
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: var(--marron-fuerte);
+  opacity: 0.3;
+  line-height: 1;
+  margin-bottom: 6px;
+}
+
+/* Nombre de la canción */
+.nombre-cancion {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--marron-oscuro);
+  margin-bottom: 4px;
+}
+
+/* Nombre del artista */
+.nombre-artista {
+  font-size: 0.85rem;
+  color: var(--marron-fuerte);
+}
+
+/* Duración de la canción */
+.duracion-cancion {
+  font-size: 0.8rem;
+  color: var(--marron-oscuro);
+  opacity: 0.6;
+  margin-top: 6px;
+  font-family: 'Courier New', monospace;
+  margin-bottom: 5px;
+}
+
+/* Bloque del reproductor de YouTube embebido */
+.bloque-video {
+  background-color: var(--naranja-medio);
+  border-radius: 14px;
+  padding: 24px;
+  margin-bottom: 30px;
+  box-shadow: 0 2px 10px rgba(128, 45, 0, 0.1);
+}
+
+.bloque-video h3 {
+  color: var(--marron-fuerte);
+  font-size: 1.05rem;
+  margin-bottom: 14px;
+}
+
+/* Contenedor responsivo del iframe de YouTube */
+/* Relación de aspecto 16:9 usando padding-bottom */
+.video-responsivo {
+  position: relative;        /* necesario para que el iframe absolute funcione */
+  padding-bottom: 56.25%;    /* 16:9 */
+  height: 0;
+  overflow: hidden;
+  border-radius: 8px;
+}
+
+/* El iframe ocupa todo el contenedor relativo */
+.video-responsivo iframe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border: none;
+  border-radius: 8px;
+}
+
+/* Bloque de descripción/dato curioso */
+.bloque-dato {
+  background-color: var(--naranja-medio);
+  border-left: 5px solid var(--marron-fuerte);
+  border-radius: 0 12px 12px 0;
+  padding: 16px 20px;
+  margin-bottom: 20px;
+  text-align: left;
+}
+
+.bloque-dato p {
+  color: var(--marron-oscuro);
+  line-height: 1.7;
+  font-size: 0.95rem;
+}

@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Trivia Rubik - Matias Waisman</title>
+  <link rel="stylesheet" href="style.css"> <!-- Hoja de estilos compartida -->
+</head>
+
+<!-- =============================================
+     HEADER
+     ============================================= -->
+<header>
+  <h1 id="titulo">🎲 Trivia: ¿Sabés de Rubik?</h1>
+
+  <!-- Menú de navegación completo -->
+  <nav>
+    <ul class="menu-nav">
+      <li><a href="index.html">Inicio</a></li>
+      <li><a href="about.html">Sobre mí</a></li>
+      <li><a href="records.html">Récords</a></li>
+      <li><a href="multimedia.html">Música</a></li>
+    </ul>
+  </nav>
+</header>
+
+<!-- =============================================
+     MAIN
+     ============================================= -->
+<body>
+  <main>
+
+    <!-- Descripción breve del juego -->
+    <p style="color: var(--marron-fuerte); margin-bottom: 24px; font-size: 1rem;">
+      Poné a prueba tus conocimientos sobre cubos Rubik y speedcubing. ¡8 preguntas!
+    </p>
+
+    <!-- Contenedor principal del juego -->
+    <div class="trivia-contenedor">
+
+      <!-- Barra de progreso visual -->
+      <div class="progreso-barra">
+        <div class="progreso-relleno" id="barra-progreso" style="width: 0%"></div>
+      </div>
+
+      <!-- Texto indicador de pregunta actual -->
+      <p class="progreso-texto" id="texto-progreso">Pregunta 1 de 8</p>
+
+      <!-- Tarjeta con la pregunta y opciones -->
+      <div class="tarjeta-pregunta" id="tarjeta-pregunta">
+
+        <!-- Texto de la pregunta actual -->
+        <p class="texto-pregunta" id="enunciado-pregunta">Cargando pregunta...</p>
+
+        <!-- Lista de opciones -->
+        <ul class="lista-opciones" id="lista-opciones"></ul>
+
+        <!-- Feedback: correcto / incorrecto -->
+        <div class="feedback" id="feedback-respuesta"></div>
+
+        <!-- Botón para pasar a la siguiente pregunta -->
+        <button class="btn-siguiente" id="btn-siguiente" onclick="siguientePregunta()">
+          Siguiente →
+        </button>
+
+      </div>
+
+      <!-- Pantalla de resultado final -->
+      <div class="pantalla-resultado" id="pantalla-resultado" style="display: none;">
+        <h2>¡Juego terminado!</h2>
+        <div class="puntaje-grande" id="puntaje-final">0 / 8</div>
+        <p id="mensaje-final">Seguí practicando.</p>
+        <!-- Botón para volver a jugar -->
+        <button class="btn-reiniciar" onclick="reiniciarJuego()">Jugar de nuevo</button>
+      </div>
+
+    </div>
+    <!-- fin trivia-contenedor -->
+
+    <a class="enlace-volver" href="index.html">← Volver al inicio</a>
+
+  </main>
+</body>
+
+<!-- =============================================
+     FOOTER
+     ============================================= -->
+<footer>
+  <h2>Contacto</h2>
+  <div class="footer-iconos">
+    <a href="index.html" title="Inicio">
+      <img src="img/Copia de logo.png" alt="Logo web">
+    </a>
+    <a href="https://www.waismanweb.com.ar" target="_blank" title="Sitio web personal">
+      <img src="img/Copia de letra-w.png" alt="Logo W">
+    </a>
+    <a href="https://www.worldcubeassociation.org/persons/2017WAIS01" target="_blank" title="Perfil WCA">
+      <img src="img/Copia de Rubik logo.png" alt="Logo WCA">
+    </a>
+  </div>
+</footer>
+
+<!-- =============================================
+     JS
+     ============================================= -->
+<script>
+
+  /* -----------------------------------------------
+     BANCO DE PREGUNTAS
+     ----------------------------------------------- */
+  var preguntas = [
+    {
+      pregunta: "¿Cuántas piezas tiene un cubo Rubik 3x3x3 en total?",
+      opciones: ["20 piezas", "26 piezas", "54 piezas", "48 piezas"],
+      correcta: 1   /* 26: 8 esquinas + 12 aristas + 6 centros */
+    },
+    {
+      pregunta: "¿En qué año fue inventado el cubo Rubik?",
+      opciones: ["1970", "1974", "1980", "1968"],
+      correcta: 1   /* 1974, por Ernő Rubik */
+    },
+    {
+      pregunta: "¿Cómo se llama el método más usado por principiantes para resolver el 3x3?",
+      opciones: ["CFOP", "Roux", "ZZ", "Layer by Layer"],
+      correcta: 3   /* Layer by Layer (capa por capa) */
+    },
+    {
+      pregunta: "¿Cuál es la categoría más popular en competencias de la WCA?",
+      opciones: ["3x3x3", "2x2x2", "Pyraminx", "Clock"],
+      correcta: 0   /* 3x3x3 es la más importante */
+    },
+    {
+      pregunta: "¿Qué significa 'speedcubing'?",
+      opciones: [
+        "Coleccionar cubos de distintas marcas",
+        "Resolver cubos Rubik en el menor tiempo posible",
+        "Armar cubos de memoria con los ojos cerrados",
+        "Competir en diseño de cubos"
+      ],
+      correcta: 1
+    },
+    {
+      pregunta: "¿Cuántas combinaciones posibles tiene un cubo Rubik 3x3?",
+      opciones: [
+        "1 millón",
+        "43 mil millones",
+        "43 trillones (cuatrillones)",
+        "1 billón"
+      ],
+      correcta: 2   /* ~43 quintillones = 4.3 × 10^19 */
+    },
+    {
+      pregunta: "¿Qué es el 'God's Number' en el cubo Rubik 3x3?",
+      opciones: [
+        "El número del creador del cubo",
+        "La cantidad mínima de movimientos para resolver cualquier posición",
+        "El récord mundial de resolución",
+        "La cantidad de colores del cubo"
+      ],
+      correcta: 1   /* God's Number = 20 movimientos (métrica de cara) */
+    },
+    {
+      pregunta: "¿En qué país nació Ernő Rubik, el inventor del cubo?",
+      opciones: ["Austria", "Alemania", "Hungría", "República Checa"],
+      correcta: 2   /* Hungría */
+    }
+  ];
+
+  /* -----------------------------------------------
+     VARIABLES DE ESTADO DEL JUEGO
+     ----------------------------------------------- */
+  var indicePregunta = 0;    /* pregunta actual (0 a 7) */
+  var puntaje = 0;           /* respuestas correctas acumuladas */
+  var respondida = false;    /* evita doble click en una pregunta */
+
+  
+  function mostrarPregunta() {
+    var preguntaActual = preguntas[indicePregunta];
+
+    /* Actualizar texto de la pregunta */
+    document.getElementById("enunciado-pregunta").textContent = preguntaActual.pregunta;
+
+    /* Actualizar barra de progreso */
+    var porcentaje = (indicePregunta / preguntas.length) * 100;
+    document.getElementById("barra-progreso").style.width = porcentaje + "%";
+
+    /* Actualizar texto de progreso */
+    document.getElementById("texto-progreso").textContent =
+      "Pregunta " + (indicePregunta + 1) + " de " + preguntas.length;
+
+    /* Limpiar feedback anterior */
+    var feedback = document.getElementById("feedback-respuesta");
+    feedback.textContent = "";
+    feedback.className = "feedback";
+
+    /* Ocultar botón siguiente */
+    document.getElementById("btn-siguiente").style.display = "none";
+
+    /* Resetear estado de respuesta */
+    respondida = false;
+
+    /* Construir botones de opciones */
+    var lista = document.getElementById("lista-opciones");
+    lista.innerHTML = "";   /* limpiar opciones anteriores */
+
+    for (var i = 0; i < preguntaActual.opciones.length; i++) {
+      var li = document.createElement("li");
+
+      var btn = document.createElement("button");
+      btn.className = "opcion-btn";
+      btn.textContent = preguntaActual.opciones[i];
+      btn.setAttribute("data-indice", i);   /* guardar el índice de esta opción */
+      btn.onclick = seleccionarOpcion;       /* asignar el handler de click */
+
+      li.appendChild(btn);
+      lista.appendChild(li);
+    }
+  }
+
+  
+  function seleccionarOpcion(evento) {
+    /* Si ya respondió, no hacer nada */
+    if (respondida) return;
+    respondida = true;
+
+    var indiceElegido = parseInt(evento.target.getAttribute("data-indice"));
+    var correcta = preguntas[indicePregunta].correcta;
+    var feedback = document.getElementById("feedback-respuesta");
+    var botones = document.querySelectorAll(".opcion-btn");
+
+    /* Deshabilitar todos los botones */
+    for (var i = 0; i < botones.length; i++) {
+      botones[i].disabled = true;
+    }
+
+    if (indiceElegido === correcta) {
+      /* Respuesta correcta */
+      puntaje++;
+      evento.target.classList.add("correcta");
+      feedback.textContent = "✓ ¡Correcto!";
+      feedback.className = "feedback correcto";
+    } else {
+      /* Respuesta incorrecta: marcar la elegida y mostrar la correcta */
+      evento.target.classList.add("incorrecta");
+      botones[correcta].classList.add("correcta");
+      feedback.textContent = "✗ Incorrecto. La respuesta era: " + preguntas[indicePregunta].opciones[correcta];
+      feedback.className = "feedback incorrecto";
+    }
+
+    /* Mostrar botón de siguiente o terminar */
+    document.getElementById("btn-siguiente").style.display = "inline-block";
+  }
+
+ 
+  function siguientePregunta() {
+    indicePregunta++;
+
+    if (indicePregunta < preguntas.length) {
+      /* Hay más preguntas: mostrar la siguiente */
+      mostrarPregunta();
+    } else {
+      /* Se terminaron todas las preguntas: mostrar resultado */
+      mostrarResultado();
+    }
+  }
+
+
+  function mostrarResultado() {
+    document.getElementById("tarjeta-pregunta").style.display = "none";
+    document.getElementById("texto-progreso").style.display = "none";
+
+    /* Barra al 100% */
+    document.getElementById("barra-progreso").style.width = "100%";
+
+    var panel = document.getElementById("pantalla-resultado");
+    panel.style.display = "block";
+
+    /* Puntaje */
+    document.getElementById("puntaje-final").textContent = puntaje + " / " + preguntas.length;
+
+    /* Mensaje según puntaje */
+    var mensaje = "";
+    if (puntaje === preguntas.length) {
+      mensaje = "¡Perfecto! Sos un experto en Rubik. 🏆";
+    } else if (puntaje >= 6) {
+      mensaje = "¡Muy bien! Sabés bastante de cubos. 🎉";
+    } else if (puntaje >= 4) {
+      mensaje = "No está mal, pero hay margen para mejorar. 💪";
+    } else {
+      mensaje = "¡Seguí aprendiendo sobre el mundo del Rubik! 🔄";
+    }
+    document.getElementById("mensaje-final").textContent = mensaje;
+  }
+
+  /* -----------------------------------------------
+     FUNCIÓN: reiniciarJuego
+     ----------------------------------------------- */
+  function reiniciarJuego() {
+    indicePregunta = 0;
+    puntaje = 0;
+    respondida = false;
+
+    /* Mostrar tarjeta de pregunta y ocultar resultado */
+    document.getElementById("tarjeta-pregunta").style.display = "block";
+    document.getElementById("texto-progreso").style.display = "block";
+    document.getElementById("pantalla-resultado").style.display = "none";
+
+    mostrarPregunta();
+  }
+
+  /* -----------------------------------------------
+     INICIO DEL JUEGO 
+     ----------------------------------------------- */
+  mostrarPregunta();
+
+</script>
+
+</html>

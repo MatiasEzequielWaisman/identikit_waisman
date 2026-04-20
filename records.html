@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Récords Personales - Matias Waisman</title>
+  <link rel="stylesheet" href="style.css"> <!-- Hoja de estilos compartida -->
+</head>
+
+<!-- =============================================
+     HEADER
+     ============================================= -->
+<header>
+  <h1 id="titulo">Récords Personales WCA</h1>
+
+  <!-- Menú de navegación -->
+  <nav>
+    <ul class="menu-nav">
+      <li><a href="index.html">Inicio</a></li>
+      <li><a href="about.html">Sobre mí</a></li>
+      <li><a href="trivia.html">Trivia</a></li>
+      <li><a href="multimedia.html">Música</a></li>
+    </ul>
+  </nav>
+</header>
+
+<!-- =============================================
+     MAIN
+     ============================================= -->
+<body>
+  <main>
+
+    <!-- =========================================
+         TARJETA DE PERFIL WCA
+         ========================================= -->
+    <div class="tarjeta-perfil">
+
+      <!-- Cada bloque es un dato del perfil de la WCA -->
+      <div class="dato-perfil">
+        <span class="etiqueta">Región</span>
+        <span class="valor">🇦🇷 Argentina</span>
+      </div>
+
+      <div class="dato-perfil">
+        <span class="etiqueta">ID WCA</span>
+        <span class="valor">2017WAIS01</span>
+      </div>
+
+      <div class="dato-perfil">
+        <span class="etiqueta">Género</span>
+        <span class="valor">Masculino</span>
+      </div>
+
+      <div class="dato-perfil">
+        <span class="etiqueta">Competencias</span>
+        <span class="valor">9</span>
+      </div>
+
+      <div class="dato-perfil">
+        <span class="etiqueta">Resoluciones</span>
+        <span class="valor">238</span>
+      </div>
+
+    </div>
+
+    <!-- Título de la sección -->
+    <h2 class="titulo-seccion">Récords personales actuales</h2>
+
+    <!-- =========================================
+         TABLA DE RÉCORDS
+         Columnas: Categoría | NR CR WR (Single) | Resultado | Media | WR CR NR (Media)
+         ========================================= -->
+    <div class="contenedor-tabla">
+      <table>
+
+        <!-- ENCABEZADOS -->
+        <thead>
+          <!-- Fila 1: agrupadores de Single y Media -->
+          <tr>
+            <th rowspan="2" class="nombre-categoria">Categoría</th>
+            <th colspan="3">— Single —</th>
+            <th rowspan="2">Resultado</th>
+            <th rowspan="2">Media</th>
+            <th colspan="3">— Media —</th>
+          </tr>
+          <!-- Fila 2: sub-columnas de ranking -->
+          <tr>
+            <th>NR</th>   <!-- Récord Nacional -->
+            <th>CR</th>   <!-- Récord Continental -->
+            <th>WR</th>   <!-- Récord Mundial -->
+            <th>WR</th>
+            <th>CR</th>
+            <th>NR</th>
+          </tr>
+        </thead>
+
+        <!-- CUERPO DE LA TABLA: una fila por categoría -->
+        <tbody>
+
+          <!-- Cubo 3x3x3 -->
+          <tr>
+            <td class="nombre-categoria">⠿ Cubo 3x3x3</td>
+            <td class="rank">469</td>
+            <td class="rank">6347</td>
+            <td class="rank">76017</td>
+            <td class="resultado">16.16</td>
+            <td class="resultado">19.31</td>
+            <td class="rank">74433</td>
+            <td class="rank">6132</td>
+            <td class="rank">460</td>
+          </tr>
+
+          <!-- Cubo 2x2x2 -->
+          <tr>
+            <td class="nombre-categoria">◼ Cubo 2x2x2</td>
+            <td class="rank">146</td>
+            <td class="rank">1938</td>
+            <td class="rank">24787</td>
+            <td class="resultado">2.98</td>
+            <td class="resultado">5.88</td>
+            <td class="rank">45636</td>
+            <td class="rank">3345</td>
+            <td class="rank">258</td>
+          </tr>
+
+          <!-- Cubo 4x4x4 -->
+          <tr>
+            <td class="nombre-categoria">⠿ Cubo 4x4x4</td>
+            <td class="rank">395</td>
+            <td class="rank">4265</td>
+            <td class="rank">53697</td>
+            <td class="resultado">1:34.67</td>
+            <td class="resultado">1:39.86</td>
+            <td class="rank">43938</td>
+            <td class="rank">3610</td>
+            <td class="rank">332</td>
+          </tr>
+
+          <!-- Cubo 5x5x5 (sin media) -->
+          <tr>
+            <td class="nombre-categoria">⠿ Cubo 5x5x5</td>
+            <td class="rank">238</td>
+            <td class="rank">2376</td>
+            <td class="rank">35208</td>
+            <td class="resultado">3:49.38</td>
+            <td class="sin-datos">—</td>
+            <td class="sin-datos">—</td>
+            <td class="sin-datos">—</td>
+            <td class="sin-datos">—</td>
+          </tr>
+
+          <!-- 3x3 Menos Movimientos (sin media) -->
+          <tr>
+            <td class="nombre-categoria">✦ 3x3 Menos Movimientos</td>
+            <td class="rank">71</td>
+            <td class="rank">843</td>
+            <td class="rank">11654</td>
+            <td class="resultado">69</td>
+            <td class="sin-datos">—</td>
+            <td class="sin-datos">—</td>
+            <td class="sin-datos">—</td>
+            <td class="sin-datos">—</td>
+          </tr>
+
+          <!-- 3x3 Una Mano -->
+          <tr>
+            <td class="nombre-categoria">✋ 3x3 Una Mano</td>
+            <td class="rank">330</td>
+            <td class="rank">3559</td>
+            <td class="rank">42286</td>
+            <td class="resultado">36.61</td>
+            <td class="resultado">45.56</td>
+            <td class="rank">41350</td>
+            <td class="rank">3452</td>
+            <td class="rank">327</td>
+          </tr>
+
+          <!-- Clock - FILA DESTACADA: mejor ranking nacional (NR 31) -->
+          <tr class="fila-destacada">
+            <td class="nombre-categoria">⏱ Clock</td>
+            <td class="rank">40</td>
+            <td class="rank">371</td>
+            <td class="rank">6272</td>
+            <td class="resultado">9.23</td>
+            <td class="resultado">10.17</td>
+            <td class="rank">5036</td>
+            <td class="rank">299</td>
+            <td class="rank">31</td>   <!-- NR = 31: mejor marca -->
+          </tr>
+
+          <!-- Megaminx (sin media) -->
+          <tr>
+            <td class="nombre-categoria">⬡ Megaminx</td>
+            <td class="rank">186</td>
+            <td class="rank">1942</td>
+            <td class="rank">20461</td>
+            <td class="resultado">2:32.30</td>
+            <td class="sin-datos">—</td>
+            <td class="sin-datos">—</td>
+            <td class="sin-datos">—</td>
+            <td class="sin-datos">—</td>
+          </tr>
+
+          <!-- Pyraminx -->
+          <tr>
+            <td class="nombre-categoria">△ Pyraminx</td>
+            <td class="rank">218</td>
+            <td class="rank">2578</td>
+            <td class="rank">34934</td>
+            <td class="resultado">7.06</td>
+            <td class="resultado">9.69</td>
+            <td class="rank">27953</td>
+            <td class="rank">1961</td>
+            <td class="rank">170</td>
+          </tr>
+
+          <!-- Skewb -->
+          <tr>
+            <td class="nombre-categoria">◇ Skewb</td>
+            <td class="rank">284</td>
+            <td class="rank">3217</td>
+            <td class="rank">54518</td>
+            <td class="resultado">14.90</td>
+            <td class="resultado">22.15</td>
+            <td class="rank">54779</td>
+            <td class="rank">3152</td>
+            <td class="rank">285</td>
+          </tr>
+
+        </tbody>
+      </table>
+    </div>
+    <!-- Fin tabla -->
+
+    <!-- Aclaración sobre fila destacada -->
+    <p style="text-align:center; margin-top:12px; font-size:0.85rem; color: var(--marron-fuerte);">
+      ★ La fila resaltada indica la mejor posición en el ranking nacional (Clock - NR #31)
+    </p>
+
+    <!-- =========================================
+         Video Armando clock
+         ========================================= -->
+    <h2 class="subtitulo-multimedia">Video Official de competicion</h2>
+
+    <!-- Bloque del video -->
+    <div class="bloque-video">
+      <h3>Clock cube</h3>
+
+      <div class="video-responsivo">
+        
+        <iframe
+          src="https://drive.google.com/file/d/1jOV0_KqhNzgy_NivNgr8FvVwjOYY0VxT/view?usp=sharing"
+          title="clock"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          allowfullscreen>
+        </iframe>
+      </div>
+    </div>
+
+    <!-- Enlace para volver -->
+    <a class="enlace-volver" href="index.html">← Volver al inicio</a>
+  </main>
+</body>
+
+<!-- =============================================
+     FOOTER
+     ============================================= -->
+<footer>
+  <h2>Contacto</h2>
+
+  <!-- Íconos con links externos e internos -->
+  <div class="footer-iconos">
+
+    <!-- Enlace a la página About -->
+    <a href="about.html" title="Sobre mí">
+      <img src="img/Copia de logo.png" alt="Logo web">
+    </a>
+
+    <!-- Sitio web personal -->
+    <a href="https://www.waismanweb.com.ar" target="_blank" title="Sitio web personal">
+      <img src="img/Copia de letra-w.png" alt="Logo W - waismanweb">
+    </a>
+
+    <!-- Perfil en la World Cube Association -->
+    <a href="https://www.worldcubeassociation.org/persons/2017WAIS01" target="_blank" title="Perfil WCA">
+      <img src="img/Copia de Rubik logo.png" alt="Logo WCA - Rubik">
+    </a>
+
+  </div>
+</footer>
+
+</html>
